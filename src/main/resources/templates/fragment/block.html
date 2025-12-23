@@ -1,0 +1,52 @@
+<th:block style="display: none" th:fragment="addBook(booklist)">
+    <!--/*@thymesVar id="booklist" type="club.redux.BooklistSystem.entity.EntityBooklist"*/-->
+    <h2>添加书籍</h2>
+    <form th:action="@{/booklist/{id}/doAdd(id = ${booklist.id})}" method="post">
+        <div th:replace="~{fragment/form :: isbn(book = null)}"></div>
+
+        <button type="submit" class="login-button button">添加</button>
+    </form>
+</th:block>
+
+<th:block th:fragment="editBooklist(booklist)">
+    <!--/*@thymesVar id="booklist" type="club.redux.BooklistSystem.entity.EntityBooklist"*/-->
+    <h2>修改书单信息</h2>
+    <form th:action="@{/booklist/{id}/doEdit(id = ${booklist.id})}" enctype="multipart/form-data" method="post">
+
+        <div th:replace="~{fragment/form :: name(object = ${booklist})}"></div>
+        <div th:replace="~{fragment/form :: type(object = ${booklist})}"></div>
+        <div th:replace="~{fragment/form :: introduction(object = ${booklist})}"></div>
+        <div th:replace="~{fragment/form :: cover(object = ${booklist}, imgId = 'booklistCover')}"></div>
+
+        <button type="submit" class="login-button">修改</button>
+    </form>
+</th:block>
+
+<th:block th:fragment="createBooklist">
+    <h2>创建书单</h2>
+    <form th:action="@{/booklist/doCreate}" type="post" method="post" enctype="multipart/form-data">
+
+        <div th:replace="~{fragment/form :: name(object = null)}"></div>
+        <div th:replace="~{fragment/form :: type(object = null)}"></div>
+        <div th:replace="~{fragment/form :: introduction(object = null)}"></div>
+        <div th:replace="~{fragment/form :: cover(object = null, imgId = 'booklistCover')}"></div>
+
+        <button type="submit" class="login-button button">创建</button>
+    </form>
+</th:block>
+
+<th:block th:fragment="createBook">
+    <h2>创建书籍</h2>
+
+    <form th:action="@{/book/doCreate}" type="post" method="post" enctype="multipart/form-data">
+
+        <div th:replace="~{fragment/form :: isbn(book = null)}"></div>
+        <div th:replace="~{fragment/form :: name(object = null)}"></div>
+        <div th:replace="~{fragment/form :: introduction(object = null)}"></div>
+        <div th:replace="~{fragment/form :: press(book = null)}"></div>
+        <div th:replace="~{fragment/form :: author(book = null)}"></div>
+        <div th:replace="~{fragment/form :: cover(object = null, imgId = 'bookCover')}"></div>
+
+        <button type="submit" class="login-button button">创建</button>
+    </form>
+</th:block>

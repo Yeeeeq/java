@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员登录</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-form-style.css">
+
+</head>
+<body>
+<div class="login-container">
+    <h2>管理员登录</h2>
+
+    <div th:replace="~{fragment/alert-message}"></div>
+
+    <form th:action="@{/administrator/doLogin}" method="post">
+        <div th:replace="~{fragment/form :: username(user = null)}"></div>
+        <div th:replace="~{fragment/form :: password(user = null)}"></div>
+        <button type="submit" class="login-button button">登 录</button>
+    </form>
+
+    <form th:action="@{/administrator/register}">
+        <button type="submit" class="login-button button">注 册</button>
+    </form>
+</div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8"/>
+    <title>我的书单详情</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-form-style.css">
+    <script src="/js/script.js"></script>
+
+</head>
+
+
+<body class="plain-page">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container">
+    <div th:replace="fragment/table :: title(title = '我的书单')"></div>
+
+    <a class="sd-button button" data-bs-toggle="modal" data-bs-target="#createModal">创建书单</a>
+
+    <div th:replace="~{fragment/table :: table(headers = ${headers}, rows = ${rows})}"></div>
+    <div th:replace="~{fragment/table :: pagination('/user/booklists', ${current}, ${pre}, ${next}, ${total})}"></div>
+</div>
+
+<div th:replace="~{fragment/modal :: modal(modalName = 'createModal', title = '创建书单', block = ~{fragment/block :: createBooklist})}"></div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<div th:fragment="booklist-cards(booklists,col)" th:class="${col}"
+     th:each="booklist : ${booklists}">
+    <!--/*@thymesVar id="booklist" type="club.redux.BooklistSystem.entity.EntityBooklist"*/-->
+    <!--/*@thymesVar id="serviceLike" type="club.redux.BooklistSystem.service.ServiceLiked"*/-->
+    <div class="card link-block " th:onclick="'window.open(\'/booklist/'+${booklist.id}+'\',\'_blank\');'">
+        <!--        <img src="https://source.unsplash.com/random/300x200" alt="">-->
+        <img th:src="${booklist.cover}" width="auto" height="auto" alt="书单封面">
+        <div class="card-body">
+            <h5 class="card-title text-center" th:text="${booklist.name}">书单名称</h5>
+            <p class="card-text text-center"
+               th:text="${#strings.length(booklist.introduction) > 30 ? #strings.substring(booklist.introduction, 0, 30) + '...' : booklist.introduction}">
+                书单简介</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item" th:text="'分类：' + ${booklist.type}">分类：文学</li>
+                <li class="list-group-item" th:text="'作者：' + ${booklist.user.username}">作者：张三</li>
+                <li class="list-group-item"
+                    th:text="'创建时间：' + ${#dates.format(booklist.createTime,'yyyy年MM月dd日')}">创建时间：2023-01-01
+                </li>
+                <li class="list-group-item"
+                    th:text="'更新时间：' + ${#dates.format(booklist.updateTime,'yyyy年MM月dd日')}">更新时间：2023-01-02
+                </li>
+                <li class="list-group-item" th:text="'点赞数：' + ${booklist.getLikes().size()}">点赞数：123
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<div th:fragment="book-cards(books,col)" th:class="${col}" th:each="book : ${books}">
+    <!--/*@thymesVar id="book" type="club.redux.BooklistSystem.entity.EntityBook"*/-->
+    <div class="card link-block " th:onclick="'window.open(\'/book/'+${book.id}+'\',\'_blank\');'">
+        <img th:src="${book.cover}" width="auto" height="auto" alt="书籍封面">
+        <div class="card-body">
+            <h5 class="card-title text-center" th:text="'《' + ${book.name} + '》'">书单名称</h5>
+            <p class="card-text text-center"
+               th:text="${#strings.length(book.introduction) > 30 ? #strings.substring(book.introduction, 0, 30) + '...' : book.introduction}">
+                书单简介</p>
+        </div>
+    </div>
+</div>

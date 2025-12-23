@@ -1,0 +1,353 @@
+/*导航栏*/
+.navbar {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    height: 60px;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: black;
+    margin-left: 20px;
+}
+
+.navbar-nav {
+    width: 100%;
+}
+
+.nav-content {
+    width: 100%;
+    display: flex;
+}
+
+.navbar-collapse.show,
+.navbar-collapse.collapsing {
+    background-color: #ffffff;
+}
+
+.navbar-collapse.show .nav-content,
+.navbar-collapse.collapsing .nav-content {
+    padding: 20px;
+    flex-direction: column;
+}
+
+.navbar-collapse.show .nav-link,
+.navbar-collapse.collapsing .nav-link,
+.navbar-collapse.show .nav-button,
+.navbar-collapse.collapsing .nav-button {
+    width: 100%;
+    margin: 0;
+}
+
+.nav-link {
+    display: block;
+    text-align: center;
+    width: 120px;
+    height: 40px;
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-toggler {
+    background-color: #ffffff;
+}
+
+.navbar-toggler:hover {
+    background-color: #f4f6f9;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.nav-button {
+    display: flex;
+    width: 150px;
+    height: 40px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-button {
+    margin: 0 20px;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 20px;
+    padding: 0 10px;
+    height: 40px;
+}
+
+.user-info img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    object-position: center;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.user-info span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: max-content;
+}
+
+.user-info:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.1s ease-in-out;
+    border-radius: 5px;
+}
+
+/*表格*/
+
+.table-block {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+.table-block td a {
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+}
+
+.table-block td.td-link {
+    padding: 0;
+}
+
+.table-block td.td-link * {
+    display: flex;
+    padding: 0.5rem 0.5rem;
+}
+
+.table-block td.td-link button {
+    border: 0;
+    cursor: pointer;
+    background-color: inherit;
+    color: inherit;
+    width: 100%;
+    height: 100%;
+    justify-content: left;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+.table-block td.td-link form {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.table-pagination span {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.table-link:hover, .table-block td.td-link button.table-link:hover {
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease-in-out;
+}
+
+.table-title {
+    margin-top: 50px;
+}
+
+/*按钮样式*/
+a.button, button {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #007bff;
+    color: #ffffff;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+a.button:hover,
+button:hover,
+.nav-button:hover {
+    background-color: #0069d9;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border-radius: 5px;
+}
+
+button:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    background-color: #adb5bd;
+}
+
+.spaced-button {
+    margin-right: 30px;
+}
+
+.spaced-button:last-child {
+    margin-right: 0;
+}
+
+.spaced-button:first-child {
+    margin-left: 0;
+}
+
+.sd-button {
+    width: 100px;
+    height: 40px;
+}
+
+/*主页*/
+body.plain-page {
+    font-family: Arial, sans-serif;
+    overflow-y: scroll;
+    background-color: #f4f6f9;
+    padding-top: 60px;
+}
+
+.jumbotron {
+    background-image: url('/img/background.png');
+    background-size: cover;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.jumbotron h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.jumbotron p {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+.profile-container {
+    width: 70vw;
+    height: auto;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    background-color: white;
+}
+
+/*卡片样式*/
+.card {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+}
+
+.link-block:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.upload img {
+    display: block;
+    width: 100px;
+    height: auto;
+}
+
+/*评论*/
+.comment-form {
+    width: 60%;
+    margin: auto auto 20px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    resize: none;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+.comment-form button {
+    width: 100%;
+    height: 40px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.comment-item {
+    width: 60%;
+    margin: auto auto 50px;
+}
+
+.comment-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    float: left;
+    margin-right: 20px;
+}
+
+.comment-item h5 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.comment-item p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.comment-item span {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.comment-item hr {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}

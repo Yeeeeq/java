@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>书籍详情</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        div.container {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body class="plain-page">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 col-lg-3">
+            <!-- 图书封面 -->
+            <img th:src="${book.cover}" width="270" height="394" alt="书籍封面">
+        </div>
+        <div class="col-md-8 col-lg-9">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-center" th:text="'《'+${book.name}+'》'">《书名》</h5>
+                    <p class="card-text" th:text="'ISBN：'+${book.isbn}"><strong>ISBN：</strong> ISBN号</p>
+                    <p class="card-text" th:text="'作者：'+${book.author}"><strong>作者：</strong> 作者姓名</p>
+                    <p class="card-text" th:text="'出版社：'+${book.press}"><strong>出版社：</strong> 出版社名称</p>
+                    <p class="card-text" th:text="'简介：'+${book.introduction}"><strong>简介：</strong> 简短的图书简介...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mt-5">
+    <div th:replace="~{fragment/comment :: post('book', ${id})}"></div>
+    <div th:replace="~{fragment/comment :: show(${comments})}"></div>
+</div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>
+

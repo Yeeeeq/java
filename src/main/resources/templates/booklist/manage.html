@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8"/>
+    <title>书单管理</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-form-style.css">
+    <script src="/js/script.js"></script>
+
+</head>
+<body class="plain-page">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container">
+    <div th:replace="fragment/table :: title(title = '书单管理')"></div>
+
+    <div class="row" style="width: auto;margin: 0">
+        <a class="spaced-button sd-button button" data-bs-toggle="modal" data-bs-target="#addModal">添加书籍</a>
+        <a class="spaced-button sd-button button" data-bs-toggle="modal" data-bs-target="#editModal">信息修改</a>
+    </div>
+
+    <div style="margin-top: 20px" th:include="~{fragment/alert-message}"></div>
+
+    <div th:replace="fragment/table :: table(headers = ${headers}, rows = ${rows})"></div>
+    <div th:replace="fragment/table :: pagination('/booklist/' + ${id} + '/edit', ${current}, ${pre}, ${next}, ${total})"></div>
+</div>
+
+<div th:replace="~{fragment/modal :: modal(modalName = 'addModal', title = '添加书籍', block = ~{fragment/block::addBook(booklist = ${booklist})})}"></div>
+<div th:replace="~{fragment/modal :: modal(modalName = 'editModal',title = '信息修改', block = ~{fragment/block::editBooklist(booklist = ${booklist})})}"></div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>

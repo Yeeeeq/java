@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>书单之家</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body class="plain-page">
+
+<div th:replace="~{fragment/navbar :: navbar}"></div>
+
+<div class="jumbotron">
+    <h1>欢迎来到书单之家！</h1>
+    <h3>这里有你想要看的所有书籍，快来挑选吧！</h3>
+</div>
+
+<div class="container mt-5">
+    <h2>书单推荐</h2>
+    <div class="row">
+        <div th:replace="~{fragment/card :: booklist-cards(booklists = ${booklists}, col = 'col-md-3')}"></div>
+    </div>
+</div>
+
+<div class="container mt-5" style="margin-bottom: 50px">
+    <h2>最新上架书籍</h2>
+    <div class="row">
+        <div class="row">
+            <div th:replace="~{fragment/card :: book-cards(books = ${books}, col = 'col-md-3')}"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>

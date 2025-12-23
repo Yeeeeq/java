@@ -1,0 +1,19 @@
+<div th:fragment="post(object, id)">
+    <h2 class="text-center">用户评论</h2>
+    <form th:action="@{/comment/doPost(${object} = ${id})}" class="comment-form" method="post">
+        <textarea name="content" placeholder="写下你的评论..."
+                  th:attr="disabled=${session.loginUser == null ? 'disabled' : null}"></textarea>
+        <button type="submit" th:attr="disabled=${session.loginUser == null ? 'disabled' : null}">提交评论</button>
+    </form>
+</div>
+
+<div class="comment-item" th:fragment="show(comments)" th:each="comment : ${comments}">
+    <!--/*@thymesVar id="comment" type="club.redux.BooklistSystem.entity.EntityComment"*/-->
+    <hr>
+    <img th:src="${comment.user.photo}" alt="用户头像">
+    <h5 th:text="${comment.user.username}">张三</h5>
+    <a style="float: right" th:if="${session.loginUser != null and session.loginUser.id==comment.user.id}"
+       th:href="@{/comment/{id}/doDelete(id=${comment.id})}" class="sd-button button">删除</a>
+    <p th:text="${comment.content}">这本书真的太好看了！强烈推荐给大家。</p>
+    <span th:text="${#dates.format(comment.createTime,'yyyy-MM-dd HH:mm')}">2023-02-14 12:12:12</span>
+</div>

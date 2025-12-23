@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>修改管理员信息</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user-form-style.css">
+    <script src="/js/script.js"></script>
+
+</head>
+<body>
+<div class="login-container">
+    <h2>修改管理员信息</h2>
+    <form th:action="@{/administrator/doEdit}" method="post">
+        <div th:replace="~{fragment/form :: username(user = ${session.loginAdministrator})}"></div>
+        <button type="submit" class="login-button">修改</button>
+    </form>
+
+    <a class="button login-button" th:href="@{/administrator/profile}">返回</a>
+</div>
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+</body>
+</html>

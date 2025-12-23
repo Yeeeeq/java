@@ -1,0 +1,111 @@
+<div class="form-group" th:fragment="username(user)">
+    <label for="username">用户名</label>
+    <!--/*@thymesVar id="user" type="club.redux.BooklistSystem.entity.EntityUser"*/-->
+    <input required type="text" id="username" name="username" placeholder="请输入用户名"
+           th:value="${user == null ? '' : user.username}">
+</div>
+
+<div class="form-group" th:fragment="password">
+    <label for="password">密码</label>
+    <input required type="password" id="password" name="password" placeholder="请输入密码">
+</div>
+
+<div class="form-group" th:fragment="gender(user)">
+    <label for="gender">性别</label>
+    <!--/*@thymesVar id="user" type="club.redux.BooklistSystem.entity.EntityUser"*/-->
+    <select class="form-select" id="gender" name="gender">
+        <option value="男" th:selected="${user != null && user.gender == '男' || user == null}">男
+        </option>
+        <option value="女" th:selected="${user != null && user.gender == '女'}">女
+        </option>
+    </select>
+</div>
+
+<div class="form-group" th:fragment="email(user)">
+    <label for="email">邮箱</label>
+    <!--/*@thymesVar id="user" type="club.redux.BooklistSystem.entity.EntityUser"*/-->
+    <input required type="email" id="email" name="email" placeholder="请输入邮箱"
+           th:value="${user == null ? '' : user.email}">
+</div>
+
+<div class="form-group" th:fragment="phone(user)">
+    <label for="phone">手机号</label>
+    <!--/*@thymesVar id="user" type="club.redux.BooklistSystem.entity.EntityUser"*/-->
+    <input required type="text" id="phone" name="phone" placeholder="请输入手机号"
+           th:value="${user == null ? '' : user.phone}">
+</div>
+
+<div class="upload" th:fragment="photo(user)">
+    <label for="photo">上传头像</label>
+    <!--/*@thymesVar id="user" type="club.redux.BooklistSystem.entity.EntityUser"*/-->
+    <img id="preview" th:src="${user == null ? '/img/default.png' : user.photo}"
+         alt="Preview Image">
+    <input type="file" name="photo" id="photo" onchange="previewImage(this, 'preview')" accept="image/*">
+</div>
+
+<div class="upload" th:fragment="cover(object, imgId)">
+    <label for="cover">上传封面</label>
+    <img th:id="${imgId}" th:src="${object == null ? '/img/default.png' : object.cover}"
+         alt="Preview Image">
+    <input type="file" name="cover" id="cover" th:data-img-id="${imgId}"
+           onchange="previewImage(this, this.dataset.imgId)" accept="image/*">
+</div>
+
+
+<!------------------------------------------------------------------------------------------------------------->
+
+<div class="form-group" th:fragment="oldPassword">
+    <label for="oldPassword">旧密码</label>
+    <input required type="password" id="oldPassword" name="oldPassword" placeholder="请输入旧密码">
+</div>
+
+<div class="form-group" th:fragment="newPassword">
+    <label for="newPassword">新密码</label>
+    <input required type="password" id="newPassword" name="newPassword" placeholder="请输入新密码">
+</div>
+
+<div class="form-group" th:fragment="confirmNewPassword">
+    <label for="confirmNewPassword">确认密码</label>
+    <input required type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="请再次输入新密码">
+</div>
+
+<!------------------------------------------------------------------------------------------------------------->
+
+<div class="form-group" th:fragment="name(object)">
+    <label for="name">名称</label>
+    <input required type="text" id="name" name="name" placeholder="请输入名称"
+           th:value="${object == null ? '' : object.name}">
+</div>
+
+<div class="form-group" th:fragment="type(object)">
+    <label for="type">分类</label>
+    <input required type="text" id="type" name="type" placeholder="请输入分类"
+           th:value="${object == null ? '' : object.type}">
+</div>
+
+<div class="form-group" th:fragment="introduction(object)">
+    <label for="introduction">简介</label>
+    <input required type="text" id="introduction" name="introduction" placeholder="简介"
+           th:value="${object == null ? '' : object.introduction}">
+</div>
+
+<div class="form-group" th:fragment="isbn(book)">
+    <label for="isbn">ISBN</label>
+    <!--/*@thymesVar id="book" type="club.redux.BooklistSystem.entity.EntityBook"*/-->
+    <input required type="text" id="isbn" name="isbn" placeholder="请输入ISBN"
+           th:value="${book == null ? '' : book.isbn}">
+</div>
+
+<div class="form-group" th:fragment="author(book)">
+    <!--/*@thymesVar id="book" type="club.redux.BooklistSystem.entity.EntityBook"*/-->
+    <label for="author">作者</label>
+    <input required type="text" id="author" name="author" placeholder="请输入作者"
+           th:value="${book == null ? '' : book.author}">
+</div>
+
+<div class="form-group" th:fragment="press(book)">
+    <label for="press">出版社</label>
+    <!--/*@thymesVar id="book" type="club.redux.BooklistSystem.entity.EntityBook"*/-->
+    <input required type="text" id="press" name="press" placeholder="请输入出版社"
+           th:value="${book == null ? '' : book.press}">
+</div>

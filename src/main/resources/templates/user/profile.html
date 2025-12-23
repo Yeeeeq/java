@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>个人资料</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        button {
+            font-size: 16px;
+        }
+
+        a.button, button {
+            width: 100px;
+            height: 40px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .username {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+
+</head>
+<body class="plain-page">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+
+<div class="profile-container">
+    <div>
+        <div>
+            <img th:src="@{${session.loginUser.photo}}" alt="头像" class="avatar">
+            <h1 class="username" style="display: inline;margin-left: 50px;font-size: 50px"
+                th:text="${session.loginUser.username}">
+                用户名</h1>
+        </div>
+        <div class="row" style="width: auto;margin: 20px 0;">
+            <a class="spaced-button button" th:href="@{/user/edit}">修改信息</a>
+            <a class="spaced-button button" th:href="@{/user/password}">修改密码</a>
+            <a class="spaced-button button" th:href="@{/user/logout}">退出登录</a>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div>
+            <h3>我的书单</h3>
+        </div>
+        <div class="row" style="margin: 10px 0;">
+            <a class="button" th:href="@{/user/booklists}" target="_blank">管理书单</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div th:replace="~{fragment/card :: booklist-cards(booklists = ${booklists}, col = 'col-md-4')}"></div>
+    </div>
+
+    <div style="margin: 50px">
+        <div th:replace="~{fragment/table :: pagination('/user/profile', ${current}, ${pre}, ${next}, ${total})}"></div>
+    </div>
+
+</div>
+
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>

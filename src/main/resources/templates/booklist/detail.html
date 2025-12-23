@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>书单详情</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.0-alpha1-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        div.container {
+            margin-top: 50px;
+        }
+
+        /*点赞外观*/
+        .like-btn {
+            color: #007bff;
+
+        }
+
+        .like-btn.active {
+            color: black;
+        }
+
+        .btn {
+            border: none;
+            background-color: white;
+        }
+
+        .btn:hover, .btn:active {
+            outline: none; /* 去除按钮悬停和按下时的轮廓线 */
+            background-color: white;
+        }
+
+    </style>
+</head>
+<body class="plain-page">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 col-lg-3">
+            <!-- 书单封面 -->
+            <img th:src="${booklist.cover}" width="270" height="394" alt="书单封面">
+        </div>
+        <div class="col-md-8 col-lg-9">
+            <!-- 书单详细信息卡 -->
+            <div class="card" style="padding: 30px">
+
+                <h5 class="card-title text-center " th:text="${booklist.name}">名称</h5>
+                <p class="card-text" th:text="'简介：' + ${booklist.introduction}"><strong>简介：</strong> 简介</p>
+                <p class="card-text" th:text="'作者：' + ${booklist.user.username}"><strong>作者：</strong>书单作者姓名
+                </p>
+                <p class="card-text" th:text="'分类：' + ${booklist.type}"><strong>分类：</strong> 分类</p>
+                <p class="card-text" th:text="'创建时间：' + ${#dates.format(booklist.createTime,'yyyy-MM-dd')}">
+                    <strong>创建时间：</strong> 创建时间</p>
+                <p class="card-text" th:text="'修改时间：' + ${#dates.format(booklist.updateTime,'yyyy-MM-dd')}">
+                    <strong>更新时间：</strong> 更新时间</p>
+
+                <div class="card-text" style="display: flex">
+                    <span th:text="'点赞数：' + ${likes.size()}"></span>
+
+                    <form th:if="${session.loginUser!=null}" th:action="@{/booklist/{id}/doLike(id=${id})}"
+                          method="POST">
+                        <button class="btn like-btn" id="likeButton" data-toggle="button"
+                                aria-pressed="false" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                 class="bi bi-hand-thumbs-up-fill" viewBox="0 0 16 16">
+                                <path d="M6.956 1.745C7.021.81 7.908.087 8.864.325l.261.066c.463.116.874.456 1.012.965.22.816.533 2.511.062 4.51a9.84 9.84 0 0 1 .443-.051c.713-.065 1.669-.072 2.516.21.518.173.994.681 1.2 1.273.184.532.16 1.162-.234 1.733.058.119.103.242.138.363.077.27.113.567.113.856 0 .289-.036.586-.113.856-.039.135-.09.273-.16.404.169.387.107.819-.003 1.148a3.163 3.163 0 0 1-.488.901c.054.152.076.312.076.465 0 .305-.089.625-.253.912C13.1 15.522 12.437 16 11.5 16H8c-.605 0-1.07-.081-1.466-.218a4.82 4.82 0 0 1-.97-.484l-.048-.03c-.504-.307-.999-.609-2.068-.722C2.682 14.464 2 13.846 2 13V9c0-.85.685-1.432 1.357-1.615.849-.232 1.574-.787 2.132-1.41.56-.627.914-1.28 1.039-1.639.199-.575.356-1.539.428-2.59z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="container mt-8" th:if="${not books.isEmpty()}">
+                    <h5>书籍</h5>
+                    <div class="row">
+                        <div th:replace="~{fragment/card :: book-cards(books = ${books}, col = 'col-md-3')}"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div th:replace="~{fragment/comment :: post('booklist',${id})}"></div>
+    <div th:replace="~{fragment/comment :: show(${comments})}"></div>
+</div>
+
+<script src="/bootstrap-5.3.0-alpha1-dist/js/bootstrap.js"></script>
+
+</body>
+</html>

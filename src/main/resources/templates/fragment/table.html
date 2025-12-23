@@ -1,0 +1,39 @@
+<div th:fragment="title(title)" class="table-title">
+    <h1 class="text-center" th:text="${title}">标题</h1>
+</div>
+
+<div class="table-block" th:fragment="table(headers,rows)">
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th th:each="header : ${headers}" th:text="${header}"></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="row : ${rows}">
+            <!--/*@thymesVar id="cell" type="club.redux.BooklistSystem.util.TableCell"*/-->
+            <td class="td-link" th:each="cell : ${row}">
+                <span th:if="${cell.url == null}" th:text="${cell.value}"></span>
+                <form th:if="${cell.url != null && cell.method=='POST'}" th:action="${cell.url}" method="POST">
+                    <button th:classappend="'table-link'" th:text="${cell.value}" type="submit"></button>
+                </form>
+                <a th:if="${cell.url != null && cell.method=='GET'}" th:href="${cell.url}" th:text="${cell.value}"
+                   th:classappend="'table-link'"
+                   target="_blank"></a>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+</div>
+
+<div class="table-pagination" th:fragment="pagination(baseUrl, current, pre, next, total)">
+    <div class="row" style="margin:0 auto;width: auto;justify-content: space-between">
+        <a class="sd-button button" th:href="@{${baseUrl}(page=0)}">首页</a>
+        <a class="sd-button button" th:href="@{${baseUrl}(page=${pre})}">上页</a>
+        <span style="width: 100px" th:text="${current}+' / '+${total}">1 / 10</span>
+        <a class="sd-button button" th:href="@{${baseUrl}(page=${next})}">下页</a>
+        <a class="sd-button button" th:href="@{${baseUrl}(page=${total - 1})}">尾页</a>
+    </div>
+</div>
